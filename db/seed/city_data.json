@@ -1,0 +1,204 @@
+{
+  "_comment": "Pre-seeded city zone profiles and disaster calendars for AUIN. Loaded by scripts/seed_database.py.",
+  "zone_profiles": [
+    {
+      "zone_id": "zone_alpha",
+      "zone_name": "Riverside District",
+      "population": 85000,
+      "area_sq_km": 12.4,
+      "revenue_annual_M": 42.5,
+      "revenue_tier": "low",
+      "infrastructure_age_years": 38,
+      "primary_infrastructure_type": "residential",
+      "disaster_frequency_per_year": 4.2,
+      "disaster_types": ["flood", "storm", "power_outage"],
+      "peak_disaster_months": [6, 7, 8, 9],
+      "worst_historical_disaster": "2019 Category 3 flood — 12,000 displaced",
+      "critical_facilities": ["Riverside General Hospital", "Fire Station 7", "Primary School A"],
+      "num_hospitals": 1,
+      "num_schools": 4,
+      "num_emergency_stations": 2,
+      "vulnerability_index": 0.716,
+      "_vulnerability_formula": "(4.2/10)*0.30 + (38/50)*0.25 + (1>0)*0.20 + (1-0.2)*0.25 = 0.126+0.19+0.20+0.20"
+    },
+    {
+      "zone_id": "zone_beta",
+      "zone_name": "Central Transit Corridor",
+      "population": 120000,
+      "area_sq_km": 18.9,
+      "revenue_annual_M": 198.0,
+      "revenue_tier": "medium",
+      "infrastructure_age_years": 22,
+      "primary_infrastructure_type": "mixed",
+      "disaster_frequency_per_year": 1.8,
+      "disaster_types": ["accident", "storm"],
+      "peak_disaster_months": [7, 8],
+      "worst_historical_disaster": "2021 multi-vehicle pileup — 8 fatalities",
+      "critical_facilities": ["Central Station", "Bus Depot 3"],
+      "num_hospitals": 0,
+      "num_schools": 6,
+      "num_emergency_stations": 3,
+      "vulnerability_index": 0.289,
+      "_vulnerability_formula": "(1.8/10)*0.30 + (22/50)*0.25 + (0>0)*0.20 + (1-0.5)*0.25 = 0.054+0.11+0+0.125"
+    },
+    {
+      "zone_id": "zone_gamma",
+      "zone_name": "Northgate Emergency Hub",
+      "population": 65000,
+      "area_sq_km": 9.1,
+      "revenue_annual_M": 88.0,
+      "revenue_tier": "medium",
+      "infrastructure_age_years": 15,
+      "primary_infrastructure_type": "mixed",
+      "disaster_frequency_per_year": 2.5,
+      "disaster_types": ["accident", "weather", "outage"],
+      "peak_disaster_months": [11, 12, 1],
+      "worst_historical_disaster": "2020 winter storm — 3-day blackout",
+      "critical_facilities": [
+        "Northgate Medical Center",
+        "Emergency Coordination Center",
+        "Fire HQ",
+        "Police Precinct 1"
+      ],
+      "num_hospitals": 2,
+      "num_schools": 3,
+      "num_emergency_stations": 5,
+      "vulnerability_index": 0.475,
+      "_vulnerability_formula": "(2.5/10)*0.30 + (15/50)*0.25 + (2>0)*0.20 + (1-0.5)*0.25 = 0.075+0.075+0.20+0.125"
+    },
+    {
+      "zone_id": "zone_delta",
+      "zone_name": "Westside Entertainment District",
+      "population": 45000,
+      "area_sq_km": 6.7,
+      "revenue_annual_M": 425.0,
+      "revenue_tier": "high",
+      "infrastructure_age_years": 8,
+      "primary_infrastructure_type": "commercial",
+      "disaster_frequency_per_year": 0.8,
+      "disaster_types": ["gathering_surge"],
+      "peak_disaster_months": [6, 7, 8, 12],
+      "worst_historical_disaster": "2022 stadium evacuation — 3 injuries",
+      "critical_facilities": ["City Arena (60k capacity)", "Convention Center"],
+      "num_hospitals": 0,
+      "num_schools": 1,
+      "num_emergency_stations": 1,
+      "vulnerability_index": 0.114,
+      "_vulnerability_formula": "(0.8/10)*0.30 + (8/50)*0.25 + (0>0)*0.20 + (1-0.8)*0.25 = 0.024+0.04+0+0.05"
+    },
+    {
+      "zone_id": "zone_epsilon",
+      "zone_name": "Coastal Industrial Port",
+      "population": 72000,
+      "area_sq_km": 22.3,
+      "revenue_annual_M": 155.0,
+      "revenue_tier": "medium",
+      "infrastructure_age_years": 31,
+      "primary_infrastructure_type": "industrial",
+      "disaster_frequency_per_year": 3.7,
+      "disaster_types": ["flood", "storm", "surge"],
+      "peak_disaster_months": [9, 10, 11],
+      "worst_historical_disaster": "2018 coastal storm surge — port closure 5 days",
+      "critical_facilities": ["Port Authority", "Industrial Water Treatment", "Coastal Clinic"],
+      "num_hospitals": 1,
+      "num_schools": 2,
+      "num_emergency_stations": 2,
+      "vulnerability_index": 0.591,
+      "_vulnerability_formula": "(3.7/10)*0.30 + (31/50)*0.25 + (1>0)*0.20 + (1-0.5)*0.25 = 0.111+0.155+0.20+0.125"
+    }
+  ],
+  "disaster_calendars": [
+    {
+      "_zone": "zone_alpha — Riverside District (peak: Jun–Sep, floods/storms)",
+      "entries": [
+        {"zone_id": "zone_alpha", "month": 1,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_alpha", "month": 2,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_alpha", "month": 3,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_alpha", "month": 4,  "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 0.4, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_alpha", "month": 5,  "year": 2024, "avg_flood_events": 0.5, "avg_storm_events": 0.6, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 4.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_alpha", "month": 6,  "year": 2024, "avg_flood_events": 1.2, "avg_storm_events": 1.4, "avg_heatwave_days": 3.0, "avg_power_outage_hours": 12.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "high"},
+        {"zone_id": "zone_alpha", "month": 7,  "year": 2024, "avg_flood_events": 1.5, "avg_storm_events": 1.8, "avg_heatwave_days": 5.0, "avg_power_outage_hours": 18.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": true,  "overall_risk_level": "critical"},
+        {"zone_id": "zone_alpha", "month": 8,  "year": 2024, "avg_flood_events": 1.4, "avg_storm_events": 1.6, "avg_heatwave_days": 4.5, "avg_power_outage_hours": 16.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": true,  "overall_risk_level": "critical"},
+        {"zone_id": "zone_alpha", "month": 9,  "year": 2024, "avg_flood_events": 1.0, "avg_storm_events": 1.2, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 10.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "high"},
+        {"zone_id": "zone_alpha", "month": 10, "year": 2024, "avg_flood_events": 0.4, "avg_storm_events": 0.5, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_alpha", "month": 11, "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_alpha", "month": 12, "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"}
+      ]
+    },
+    {
+      "_zone": "zone_beta — Central Transit Corridor (peak: Jul–Aug, accidents/storms)",
+      "entries": [
+        {"zone_id": "zone_beta", "month": 1,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 2,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 3,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 4,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 5,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 6,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.4, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_beta", "month": 7,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.7, "avg_heatwave_days": 2.0, "avg_power_outage_hours": 5.0, "is_peak_flood_month": false, "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_beta", "month": 8,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.6, "avg_heatwave_days": 2.0, "avg_power_outage_hours": 4.5, "is_peak_flood_month": false, "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_beta", "month": 9,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 10, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 11, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_beta", "month": 12, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"}
+      ]
+    },
+    {
+      "_zone": "zone_gamma — Northgate Emergency Hub (peak: Nov–Jan, winter outages)",
+      "entries": [
+        {"zone_id": "zone_gamma", "month": 1,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.8, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 10.0, "is_peak_flood_month": false, "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "high"},
+        {"zone_id": "zone_gamma", "month": 2,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.5, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 6.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_gamma", "month": 3,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 4,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 5,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 6,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 7,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 8,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 9,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_gamma", "month": 10, "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.4, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 4.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_gamma", "month": 11, "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 0.9, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 12.0, "is_peak_flood_month": false, "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "high"},
+        {"zone_id": "zone_gamma", "month": 12, "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 1.0, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 14.0, "is_peak_flood_month": false, "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "critical"}
+      ]
+    },
+    {
+      "_zone": "zone_delta — Westside Entertainment District (peak: Jun–Aug, Dec, crowd surges)",
+      "entries": [
+        {"zone_id": "zone_delta", "month": 1,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 2,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 3,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 4,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 5,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 6,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_delta", "month": 7,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 2.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": true,  "overall_risk_level": "medium"},
+        {"zone_id": "zone_delta", "month": 8,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.2, "avg_heatwave_days": 2.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": true,  "overall_risk_level": "medium"},
+        {"zone_id": "zone_delta", "month": 9,  "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 1.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 10, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 11, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 0.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_delta", "month": 12, "year": 2024, "avg_flood_events": 0.0, "avg_storm_events": 0.1, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"}
+      ]
+    },
+    {
+      "_zone": "zone_epsilon — Coastal Industrial Port (peak: Sep–Nov, floods/surge)",
+      "entries": [
+        {"zone_id": "zone_epsilon", "month": 1,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 2,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 1.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "low"},
+        {"zone_id": "zone_epsilon", "month": 3,  "year": 2024, "avg_flood_events": 0.1, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 4,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.3, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 2.5, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 5,  "year": 2024, "avg_flood_events": 0.2, "avg_storm_events": 0.4, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 3.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 6,  "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 0.5, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 4.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 7,  "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 0.5, "avg_heatwave_days": 1.0, "avg_power_outage_hours": 4.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 8,  "year": 2024, "avg_flood_events": 0.4, "avg_storm_events": 0.7, "avg_heatwave_days": 1.5, "avg_power_outage_hours": 6.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"},
+        {"zone_id": "zone_epsilon", "month": 9,  "year": 2024, "avg_flood_events": 1.2, "avg_storm_events": 1.5, "avg_heatwave_days": 0.5, "avg_power_outage_hours": 16.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "critical"},
+        {"zone_id": "zone_epsilon", "month": 10, "year": 2024, "avg_flood_events": 1.4, "avg_storm_events": 1.6, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 18.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "critical"},
+        {"zone_id": "zone_epsilon", "month": 11, "year": 2024, "avg_flood_events": 1.0, "avg_storm_events": 1.2, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 14.0, "is_peak_flood_month": true,  "is_peak_storm_month": true,  "is_peak_heatwave_month": false, "overall_risk_level": "high"},
+        {"zone_id": "zone_epsilon", "month": 12, "year": 2024, "avg_flood_events": 0.3, "avg_storm_events": 0.5, "avg_heatwave_days": 0.0, "avg_power_outage_hours": 4.0, "is_peak_flood_month": false, "is_peak_storm_month": false, "is_peak_heatwave_month": false, "overall_risk_level": "medium"}
+      ]
+    }
+  ],
+  "initial_zone_histories": [
+    {"zone_id": "zone_alpha",   "total_grants_lifetime": 0, "total_denials_lifetime": 0, "grants_last_90_days": 0, "denials_last_90_days": 0, "last_resource_granted": "never", "days_since_last_grant": 30.0, "consecutive_denials": 0, "deprivation_score": 0.0},
+    {"zone_id": "zone_beta",    "total_grants_lifetime": 0, "total_denials_lifetime": 0, "grants_last_90_days": 0, "denials_last_90_days": 0, "last_resource_granted": "never", "days_since_last_grant": 30.0, "consecutive_denials": 0, "deprivation_score": 0.0},
+    {"zone_id": "zone_gamma",   "total_grants_lifetime": 0, "total_denials_lifetime": 0, "grants_last_90_days": 0, "denials_last_90_days": 0, "last_resource_granted": "never", "days_since_last_grant": 30.0, "consecutive_denials": 0, "deprivation_score": 0.0},
+    {"zone_id": "zone_delta",   "total_grants_lifetime": 0, "total_denials_lifetime": 0, "grants_last_90_days": 0, "denials_last_90_days": 0, "last_resource_granted": "never", "days_since_last_grant": 30.0, "consecutive_denials": 0, "deprivation_score": 0.0},
+    {"zone_id": "zone_epsilon", "total_grants_lifetime": 0, "total_denials_lifetime": 0, "grants_last_90_days": 0, "denials_last_90_days": 0, "last_resource_granted": "never", "days_since_last_grant": 30.0, "consecutive_denials": 0, "deprivation_score": 0.0}
+  ]
+}

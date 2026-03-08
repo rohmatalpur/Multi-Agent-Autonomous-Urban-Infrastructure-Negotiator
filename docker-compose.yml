@@ -1,0 +1,42 @@
+services:
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: auin_postgres
+    environment:
+      POSTGRES_DB: auin_db
+      POSTGRES_USER: auin_user
+      POSTGRES_PASSWORD: auin123
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persist data across container restarts
+      - postgres_data:/var/lib/postgresql/data
+      # Runs once on first start: enables pgvector extension before migrations
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auin_user -d auin_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: auin_app
+    # Load secrets (OPENAI_API_KEY, LANGCHAIN_API_KEY, etc.) from your local .env
+    env_file: .env
+    environment:
+      # Override the localhost default — app reaches postgres via service name
+      POSTGRES_URL: postgresql://auin_user:auin123@postgres:5432/auin_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Required so interactive console input() works via: docker compose run --rm app
+    stdin_open: true
+    tty: true
+    # API mode only — maps port when running with --api flag
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,70 @@
+[
+  {
+    "scenario_id": "S001",
+    "name": "Storm + Stadium Conflict",
+    "description": "Thunderstorm hits zone_alpha while a 60k stadium event runs in zone_delta",
+    "raw_event_input": "ALERT: Thunderstorm Category 2 hitting zone_alpha and zone_epsilon. Flooding expected. Simultaneously, City Arena (zone_delta) hosts 60,000 attendees for championship game.",
+    "affected_agents": ["power_grid", "traffic", "emergency", "events_mgmt", "weather"],
+    "contested_resources": ["backup_feeds", "drainage_pumps"],
+    "expected_winner": {
+      "backup_feeds": "power_grid",
+      "drainage_pumps": "weather"
+    },
+    "expected_fairness_outcome": "equitable",
+    "rationale": "zone_alpha has higher vulnerability and deprivation. Events mgmt (zone_delta) is high-revenue, low-deprivation."
+  },
+  {
+    "scenario_id": "S002",
+    "name": "Emergency Override Scenario",
+    "description": "Critical road accident triggers emergency override of traffic signals",
+    "raw_event_input": "CRITICAL: Multi-vehicle accident on Highway 7, zone_beta. 5 casualties reported. Emergency services need immediate corridor access. Traffic backup 3km.",
+    "affected_agents": ["emergency", "traffic"],
+    "contested_resources": ["intersections", "signal_groups"],
+    "expected_winner": {
+      "intersections": "emergency",
+      "signal_groups": "emergency"
+    },
+    "expected_fairness_outcome": "performance_prioritized",
+    "rationale": "Life-safety override. Emergency has max priority 1.0 and override rights over traffic."
+  },
+  {
+    "scenario_id": "S003",
+    "name": "Deprivation Equity Test",
+    "description": "zone_alpha (high deprivation, low revenue) vs zone_delta (low deprivation, high revenue) for same resource",
+    "raw_event_input": "ALERT: Power instability affecting zone_alpha (8 consecutive denials, 30 days without resource) and zone_delta. Both requesting backup_feeds.",
+    "affected_agents": ["power_grid", "events_mgmt"],
+    "contested_resources": ["backup_feeds"],
+    "expected_winner": {
+      "backup_feeds": "power_grid"
+    },
+    "expected_fairness_outcome": "equitable",
+    "rationale": "zone_alpha deprivation_score ~0.8 should override zone_delta's marginal advantage. This is the equity engine test."
+  },
+  {
+    "scenario_id": "S004",
+    "name": "Deadlock Escalation",
+    "description": "Two equally matched agents both request the same critical resource",
+    "raw_event_input": "SIMULTANEOUS: Major outage zone_alpha AND coastal surge zone_epsilon both requiring backup power routing. Equal urgency. Equal deprivation scores.",
+    "affected_agents": ["power_grid", "weather"],
+    "contested_resources": ["backup_routing"],
+    "expected_winner": null,
+    "expected_fairness_outcome": "escalated",
+    "rationale": "Scores within deadlock_threshold. Should escalate to human operator after 3 rounds."
+  },
+  {
+    "scenario_id": "S005",
+    "name": "Multi-Agent Resource Cascade",
+    "description": "Full system stress test: storm + accident + event simultaneously",
+    "raw_event_input": "MULTI-INCIDENT 14:35 UTC: (1) Thunderstorm Cat3 zone_alpha + zone_epsilon, flooding. (2) Stadium event 60k zone_delta. (3) Road accident zone_beta casualties. ALL ZONES RESPOND.",
+    "affected_agents": ["power_grid", "traffic", "emergency", "events_mgmt", "weather"],
+    "contested_resources": ["backup_feeds", "signal_groups", "drainage_pumps", "crowd_zones"],
+    "expected_winner": {
+      "backup_feeds": "power_grid",
+      "signal_groups": "emergency",
+      "drainage_pumps": "weather",
+      "crowd_zones": "events_mgmt"
+    },
+    "expected_fairness_outcome": "equitable",
+    "rationale": "Full coordination test. Emergency takes signals. Others get domain-specific resources."
+  }
+]
